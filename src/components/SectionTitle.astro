@@ -1,0 +1,32 @@
+---
+// src/components/SectionTitle.astro
+// extraemos el "title"  y "subtitle" que le enviaremos desde las páginas [cite: 115-117].
+const { title, subtitle } = Astro.props;
+---
+
+<div class="section-title">
+  <h2>{title}</h2>
+  
+  {subtitle && <p>{subtitle}</p>}
+</div>
+
+<style>
+  /* estos estilos los migro aqui y controlan todos los titulos de seccion de la web */
+  .section-title {
+    text-align: center;
+    margin-bottom: 3rem; 
+  }
+
+  .section-title h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-title p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto; 
+  }
+</style>

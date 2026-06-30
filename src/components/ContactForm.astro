@@ -1,0 +1,87 @@
+---
+// src/components/ContactForm.astro
+// con esste componente maneja la estructura visual del form de contact
+---
+
+<form class="contact-form" onsubmit="event.preventDefault(); alert('¡Mensaje enviado simulado! (El formulario está correctamente maquetado)');">
+  
+  <div class="form-group">
+    <label for="name">Nombre completo</label>
+    <input type="text" id="name" name="name" placeholder="Ej. Alex Lopez" required />
+  </div>
+
+  <div class="form-group">
+    <label for="email">Correo electrónico</label>
+    <input type="email" id="email" name="email" placeholder="Ej. alex@correo.com" required />
+  </div>
+
+  <div class="form-group">
+    <label for="message">Tu mensaje o sugerencia</label>
+    <textarea id="message" name="message" rows="5" placeholder="¿En qué te podemos ayudar?" required></textarea>
+  </div>
+
+  <button type="submit" class="btn btn-submit">Enviar mensaje</button>
+</form>
+
+<style>
+  /* meto stylos specificos 
+    diseno el form para que se vea limpio y centrer
+  */
+  .contact-form {
+    background-color: white;
+    padding: 2.5rem;
+    border-radius: 12px;
+    /* aadimos una sombra suave similar a las tarjetas para mantener coherencia visual*/
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 600px; /* limitop el ancho para que no se estire demasiado en pantallas grandes */
+    margin: 0 auto; /* centro el form horizontalmente */
+  }
+
+  /* separacion entre cada campo del formulario */
+  .form-group {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column; /* Pone la etiqueta (label) arriba y el input abajo */
+    gap: 8px; /* Espacio entre label e input */
+  }
+
+  .form-group label {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #444;
+  }
+
+  /* estilos compartidos para inputs y textareas */
+  .form-group input,
+  .form-group textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit; /* hereda la tipografía global */
+    font-size: 1rem;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+
+  /* doy efecto focus: cuando el usuario hace clic dentro del input para escribir, 
+    cambio el color del borde al color secundario para dar feedback visual, buscado ia y tal.
+  */
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none; /* Quitamos el borde azul feo por defecto de los navegadores, mirado de otros ejercicios*/
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2); /* Sombrita de anillo azul/verde */
+  }
+
+  /* con esto evitamos que el usuario pueda deformar el diseño estirando el textarea de forma horizontal igual que lo hacia en el trabajo */
+  textarea {
+    resize: vertical;
+  }
+
+  /* ajus para el boton de enviar */
+  .btn-submit {
+    border: none;
+    width: 100%; 
+    cursor: pointer; /* cambiamos el cursor a una mano al pasar por encima */
+    font-size: 1rem;
+  }
+</style>

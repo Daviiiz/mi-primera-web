@@ -1,0 +1,43 @@
+---
+// src/components/Layout.astro
+
+// 1. import los components:
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+
+// 2. import los estilos globales:
+// al importarlos en el Layout, se aplicarán a todas las páginas que lo usen[cite: 187].
+import '../styles/global.css';
+
+// 3. RECIBIR PROPS:
+// Definimos que el Layout va a recibir una propiedad "title" (el título de la pestaña del navegador)
+const { title } = Astro.props;
+---
+
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <title>{title} | Recetas del Mundo</title>
+  </head>
+  <body>
+    <Header />
+
+    <main class="container">
+      <slot /> 
+    </main>
+
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* hacemos que el main ocupe al menos el alto de la pantalla (min-height: 100vh)
+    menos el espacio del header y el footer, asi el footer siempre se queda abajo
+    aunque la pag tenga poco contenid
+  */
+  main {
+    min-height: calc(100vh - 200px);
+    padding-top: 2rem;
+  }
+</style>

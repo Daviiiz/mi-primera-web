@@ -1,0 +1,92 @@
+---
+// src/components/RecipeCard.astro
+
+// uso "Astro.props" para recibir la info (los datos de la API)
+// desde la página que use este componente
+const { id, name, image, cuisine, difficulty, prepTimeMinutes } = Astro.props;
+---
+
+<article class="recipe-card">
+  <img src={image} alt={`Imagen de ${name}`} class="card-img" />
+  
+  <div class="card-content">
+    <h3>{name}</h3>
+    
+    <div class="card-details">
+      <span>🌍 {cuisine}</span>
+      <span>⭐ {difficulty}</span>
+      <span>⏱️ {prepTimeMinutes} min</span>
+    </div>
+    
+    <a href={`/recetas/${id}`} class="btn-outline">Ver receta</a>
+  </div>
+</article>
+
+<style>
+  /* estilos para que la tarjeta/card se vea guai  */
+  .recipe-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden; /* esto hace que la imagen no se salga de los bordes redondeados, buscado con ia y otros ejercicios*/
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* transición suave para el hover */
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* efect al pasar el ratón: la tarjeta "flota" hacia arriba ia */
+  .recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover; /* recortamos la imagen para que encaje perfecto sin deformarse ia */
+  }
+
+  .card-content {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* empuja el btn hacia abajo si el texto es corto */
+  }
+
+  .card-content h3 {
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    color: var(--text-color);
+  }
+
+  .card-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: #666;
+  }
+
+  .card-details span {
+    background-color: var(--bg-color);
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+
+  .btn-outline {
+    margin-top: auto; /* empuja el bnt al final de la tarjeta */
+    text-align: center;
+    padding: 8px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+  }
+
+  .btn-outline:hover {
+    background-color: var(--primary-color);
+    color: white;
+  }
+</style>

@@ -1,0 +1,67 @@
+---
+// src/components/Hero.astro
+// Este componente no necesita recibir props por ahora, 
+// es puramente visual para la portada del sitio.
+---
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Descubre los sabores de nuesto 🌍</h1>
+    
+    <p>Bienvenidos a Recetas del Mundo, un sitio para descubrir platos de diferentes países, explorar ingredientes y encontrar ideas para cocinar.</p>
+    
+    <a href="/recetas" class="btn">Explorar Recetas</a>
+  </div>
+  
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1543353071-873f17a7a088?q=80&w=800&auto=format&fit=crop" alt="Plato de comida saludable y deliciosa" />
+  </div>
+</section>
+
+<style>
+  /* stilos específicos para el Hero */
+  .hero {
+    display: flex; /* flexbox para poner texto a un lado e imagen al otro */
+    align-items: center;
+    gap: 2rem;
+    padding: 3rem 0;
+  }
+
+  /* el texto ocupa la mitad del espacio (flex: 1) */
+  .hero-content {
+    flex: 1;
+  }
+
+  .hero-content h1 {
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #555;
+  }
+
+  /* La imagen ocupará la otra mitad (flex: 1) */
+  .hero-image {
+    flex: 1;
+  }
+
+  .hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px; /* bordes redondeados para que se vea moderno como en el trabajo */
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1); /* sombrita para darle profundidad */
+  }
+
+  /* diseño responsive: En pantallas pequeñas (móviles), ponemos la imagen debajo del texto, buscado ia */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      text-align: center;
+    }
+  }
+</style>

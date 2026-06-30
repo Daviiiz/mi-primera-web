@@ -1,0 +1,37 @@
+---
+// src/pages/recetas-italianas.astro
+import Layout from '../components/Layout.astro';
+import SectionTitle from '../components/SectionTitle.astro';
+import RecipeList from '../components/RecipeList.astro';
+
+// 1. adjuntamos la inteerface tmb
+//  explicamos a TypeScript la forma de los datos, buscado ia
+interface Recipe {
+  id: number;
+  name: string;
+  image: string;
+  cuisine: string;
+  difficulty: string;
+  prepTimeMinutes: number;
+}
+
+// llamamos a la api
+const response = await fetch('https://dummyjson.com/recipes');
+const data = await response.json();
+
+// 2. AÑADIMOS ": Recipe" AL PARAM
+// Fíjate en (recipe: Recipe) dentro del filter. 
+// ¡Con esto desaparece la línea roja!
+const italianRecipes = data.recipes.filter((recipe: Recipe) => recipe.cuisine === 'Italian');
+---
+
+<Layout title="Recetas Italianas">
+  
+  <SectionTitle 
+    title="🍝 La Bella Italia" 
+    subtitle="Disfruta de nuestra selección exclusiva de platos tradicionales italianos. ¡Buon appetito!" 
+  />
+
+  <RecipeList recipes={italianRecipes} />
+
+</Layout>

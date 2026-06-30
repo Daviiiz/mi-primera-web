@@ -1,0 +1,29 @@
+---
+// src/components/Footer.astro
+// Obtenemos el año actual con JS para que se actualice solo cada año, buscado
+const currentYear = new Date().getFullYear();
+---
+
+<footer>
+  <div class="container footer-content">
+    <p><strong>Recetas del Mundo</strong> &copy; {currentYear}</p>
+    <p>Descubre los mejores sabores desde tu cocina.</p>
+    <p>Desarrollado by: David Chico Martin 🚀</p>
+  </div>
+</footer>
+
+<style>
+  footer {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem; /* empujamos el footer hacia abajo para que no se pegue al contenido */
+  }
+
+  .footer-content p {
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    opacity: 0.8; /* hace el texto un poco más gris/suave, buscado ia */
+  }
+</style>

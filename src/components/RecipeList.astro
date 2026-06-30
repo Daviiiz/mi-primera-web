@@ -1,0 +1,49 @@
+---
+// src/components/RecipeList.astro
+import RecipeCard from './RecipeCard.astro';
+
+// 1. creacion de la inferface (= que en el otro archivo)
+// le decimos a TypeScript los datos exactos que vamos a usar de cada receta.
+interface Recipe {
+  id: number;
+  name: string;
+  image: string;
+  cuisine: string;
+  difficulty: string;
+  prepTimeMinutes: number;
+}
+
+// 2. DEFINIMOS LOS PROPS QUE RECIBE ESTE COMPONENTE
+// le decimos que "recipes" es un ARRAY de la interface "recipe"
+// para decirle que es una lista o array, le ponemos los corchetes al final: Recipe[]
+interface Props {
+  recipes: Recipe[];
+}
+
+// 3. EXTRAEMOS LOS PROPS
+// TypeScript ya sabe que esto es una lista de recetas validas
+const { recipes } = Astro.props;
+---
+
+<div class="recipes-grid">
+  {
+    recipes.map((recipe) => (
+      <RecipeCard 
+        id={recipe.id}
+        name={recipe.name}
+        image={recipe.image}
+        cuisine={recipe.cuisine}
+        difficulty={recipe.difficulty}
+        prepTimeMinutes={recipe.prepTimeMinutes}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .recipes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+</style>

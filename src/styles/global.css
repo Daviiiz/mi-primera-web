@@ -1,0 +1,59 @@
+/* src/styles/global.css */
+
+/* 1. VARIABLES CSS: lo definimos en :root para poder usarlas en todo el proyecto.
+  Esto ayuda a mantener una paleta de colores coherente y si queremos cambiar un color, 
+  solo lo cambiamos aquí y se actualiza en toda la web y asi no hago un cristo jjjj.
+*/
+:root {
+  --primary-color: #ff6b6b; /* Un rojo/naranja apetitoso para un sitio de comida */
+  --secondary-color: #4ecdc4;
+  --bg-color: #f7f9fc;
+  --text-color: #333333;
+  --font-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipografía general [cite: 164] */
+}
+
+/* 2. RESET BASIC: Quitamos los margenes y paddings por defecto de los navegadores 
+  para tener control total sobre el diseño. El box-sizing: border-box hace 
+  que el padding no aumente el tamaño total de los elementos, un poco de ia y magic noseq.
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 3. ESTILOS DEL BODY: aplico el color de fondo siendo daltonico pues tu me diras que cutrez, texto y tipofgrafia */
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6; /* mejora la legibilidad del texto, ia obv */
+}
+
+/* 4. ESTILOS DE ENLACES: quito el subrayado feo por defecto, buscadisimo */
+a {
+  text-decoration: none;
+  color: inherit; /* trae el color del elemento padre */
+}
+
+/* 5. CONTENEDOR ppal: centra el contenido y le da un ancho max  */
+.container {
+  max-width: 1200px;
+  margin: 0 auto; /* centra el contenedor horizontalmente */
+  padding: 0 20px; /* evitamos con esto, que el contenido toque los bordes en pantallas pequeñas */
+}
+
+/* 6. BOTONES REUTILIZABLES: Clases de utilidad para botones  */
+.btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease; /* animacion suave solicitada en los opcionales del ejer */
+}
+
+.btn:hover {
+  background-color: #ff4c4c; /* cambia de color cuando pasas el raton, un poquito mas oscuro */
+}

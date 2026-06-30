@@ -1,0 +1,35 @@
+---
+// src/pages/contacto.astro
+import Layout from '../components/Layout.astro';
+import ContactForm from '../components/ContactForm.astro'; // Importamos el formulario
+---
+
+<Layout title="Contacto">
+  <div class="contact-page-header">
+    <h2>Contacto</h2>
+    <p>¿Tienes alguna duda, sugerencia o una receta espectacular que quieras compartir? ¡Escríbenos!</p>
+  </div>
+
+  <ContactForm />
+</Layout>
+
+<style>
+  /* stilos para el encabezado de la pag de contacto */
+  .contact-page-header {
+    text-align: center;
+    margin-bottom: 3rem;
+  }
+
+  .contact-page-header h2 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-page-header p {
+    font-size: 1.1rem;
+    color: #666;
+    max-width: 500px;
+    margin: 0 auto; /* centro el parraf de text */
+  }
+</style>

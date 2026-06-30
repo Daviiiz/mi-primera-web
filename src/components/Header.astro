@@ -1,0 +1,60 @@
+---
+// src/components/Header.astro
+// aqui arriba va la zona de Javascript/Typescript de Astro (entre los guiones).
+
+---
+
+<header class="site-header">
+  <div class="container header-content">
+    <a href="/" class="logo">
+      🍽️ Recetas del Mundo by David 🧑🏼‍🍳
+    </a>
+
+    <nav>
+      <ul class="nav-links">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/recetas">Recetas</a></li>
+        <li><a href="/recetas-italianas">Italianas</a></li>
+        <li><a href="/contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* sombrilla suave para separarlo del fondo */
+    padding: 1rem 0;
+    position: sticky; /* Opcional: hace que el menú se quede pegado arriba al hacer scroll */
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-content {
+    display: flex;
+    justify-content: space-between; /* Separa el logo a la izquierda y el menú a la derecha */
+    align-items: center; /* Centra verticalmente los elementos */
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none; /* Quita los puntitos de la lista */
+    gap: 20px; /* Da espacio entre los enlaces */
+  }
+
+  .nav-links a {
+    font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover {
+    color: var(--primary-color); /* Efecto hover visual [cite: 208] */
+  }
+</style>
